@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ucapan Idul Adha</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    background:linear-gradient(
+        135deg,
+        #0f5132,
+        #198754,
+        #14532d
+    );
+    position:relative;
+}
+
+/* ======================
+   BINTANG JATUH
+====================== */
+.star{
+    position:absolute;
+    width:4px;
+    height:4px;
+    background:white;
+    border-radius:50%;
+    animation:jatuh linear infinite;
+}
+
+@keyframes jatuh{
+    from{
+        transform:translateY(-100vh);
+        opacity:1;
+    }
+
+    to{
+        transform:translateY(100vh);
+        opacity:0;
+    }
+}
+
+/* ======================
+   CARD
+====================== */
+.card{
+    position:relative;
+    width:90%;
+    max-width:420px;
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(12px);
+    border-radius:30px;
+    padding:35px;
+    text-align:center;
+    color:white;
+    box-shadow:0 0 30px rgba(255,255,255,0.2);
+    animation:muncul 1.5s ease;
+    z-index:2;
+}
+
+@keyframes muncul{
+    from{
+        transform:scale(.7);
+        opacity:0;
+    }
+
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+/* ======================
+   DOMBA MUTER
+====================== */
+.icon{
+    font-size:90px;
+    display:inline-block;
+    animation:muterDomba 0.5s linear infinite;
+}
+
+@keyframes muterDomba{
+    from{
+        transform:rotate(0deg);
+    }
+
+    to{
+        transform:rotate(360deg);
+    }
+}
+
+/* icon tambahan */
+.icon2{
+    font-size:35px;
+    margin-top:10px;
+}
+
+/* ======================
+   JUDUL
+====================== */
+h1{
+    font-size:34px;
+    margin-top:15px;
+    color:#ffe082;
+    animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+    from{
+        text-shadow:
+        0 0 10px #ffd54f;
+    }
+
+    to{
+        text-shadow:
+        0 0 30px #fff176;
+    }
+}
+
+p{
+    margin-top:18px;
+    font-size:18px;
+    line-height:1.8;
+}
+
+/* ======================
+   DOMBA JALAN BAWAH
+====================== */
+.domba-bawah{
+    position:fixed;
+    bottom:20px;
+    right:-300px;
+    font-size:45px;
+    white-space:nowrap;
+    z-index:1;
+    animation:jalanKiri 12s linear infinite;
+}
+
+@keyframes jalanKiri{
+    from{
+        transform:translateX(100vw);
+    }
+
+    to{
+        transform:translateX(-160vw);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <!-- Domba Muter -->
+    <div class="icon">🐑</div>
+
+    <!-- Icon tambahan -->
+    <div class="icon2">
+        🕌 ✨ 🌙
+    </div>
+
+    <h1>Selamat Idul Adha</h1>
+
+    <p>
+        🌙 Taqabbalallahu minna wa minkum 🌙
+        <br>
+        Semoga Allah menerima amal ibadah kita,
+        melimpahkan keberkahan, kebahagiaan,
+        serta rezeki yang penuh keberkahan.
+        <br><br>
+
+        <b>
+            Selamat Hari Raya
+            Idul Adha 1447 H 🤍
+        </b>
+    </p>
+
+</div>
+
+<!-- Domba jalan bawah -->
+<div class="domba-bawah">
+    🐑 🐑 🐑 🐑 🐑 🐑 🐑
+</div>
+
+<script>
+/* efek bintang jatuh */
+for(let i=0;i<80;i++){
+
+    let star =
+    document.createElement("div");
+
+    star.classList.add("star");
+
+    star.style.left =
+    Math.random()*100 + "vw";
+
+    star.style.animationDuration =
+    (Math.random()*3+2)+"s";
+
+    star.style.opacity =
+    Math.random();
+
+    document.body.appendChild(star);
+}
+</script>
+
+</body>
+</html>
